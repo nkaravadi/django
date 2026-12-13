@@ -1,0 +1,1397 @@
+{
+ "tool": "RepoProof",
+ "mode": "dry-run",
+ "repo": "/home/hatch/workspace/contextmax-entry/apps/repoproof/work/proof2-fork",
+ "old": "to_python, get_prep_value, get_db_prep_value, from_db_value",
+ "new": "parse_value, prepare_value, prepare_db_value, convert_db_value",
+ "maps": {
+  "to_python": "parse_value",
+  "get_prep_value": "prepare_value",
+  "get_db_prep_value": "prepare_db_value",
+  "from_db_value": "convert_db_value"
+ },
+ "scope": "ONLY the django.db.models.Field hierarchy: a site is in scope iff the declaring class's MRO contains django.db.models.fields.Field, or the receiver is a model field instance/class (including subclasses in contrib.postgres/contrib.gis db fields, related fields, JSONField, FileField, and wrapper fields like AreaField/DistanceField). OUT OF SCOPE, must NOT change: django.forms fields (forms/fields.py, forms/models.py formfields, contrib postgres/gis FORM fields, auth forms) which also define to_python; django.urls.converters to_python; any other same-name method on a non-model-field class. When a model field method internally calls a form field or converter, leave that call unchanged.",
+ "contract": "prepare_db_value(value, *, connection, prepared=False): connection and prepared become KEYWORD-ONLY - update every definition and every call site (positional connection/prepared arguments become keyword). convert_db_value(value, *, expression, connection): expression and connection KEYWORD-ONLY - update definitions and calls. parse_value(value) and prepare_value(value) signatures otherwise unchanged. No compatibility aliases.",
+ "path_prefix": "django",
+ "excluded": [
+  [
+   "django/contrib/auth/forms.py",
+   79,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/contrib/gis/forms/fields.py",
+   37,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/contrib/postgres/forms/array.py",
+   44,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/contrib/postgres/forms/array.py",
+   208,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/contrib/postgres/forms/hstore.py",
+   26,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   178,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   284,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   328,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   362,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   414,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   461,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   482,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   504,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   537,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   572,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   651,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   715,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   792,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   826,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   858,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   905,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   973,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   1308,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   1337,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/fields.py",
+   1368,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/models.py",
+   1556,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/forms/models.py",
+   1600,
+   "to_python",
+   "forms field"
+  ],
+  [
+   "django/urls/converters.py",
+   11,
+   "to_python",
+   "URL converter"
+  ],
+  [
+   "django/urls/converters.py",
+   21,
+   "to_python",
+   "URL converter"
+  ],
+  [
+   "django/urls/converters.py",
+   31,
+   "to_python",
+   "URL converter"
+  ]
+ ],
+ "branch": "repoproof/field-conversion-contract",
+ "base": "main",
+ "files_in_corpus": 879,
+ "baseline": {
+  "naive_call_grep_lines": 103,
+  "word_lines": 217,
+  "per_symbol": {
+   "to_python": {
+    "naive_call_grep_lines": 55,
+    "word_lines": 112
+   },
+   "get_prep_value": {
+    "naive_call_grep_lines": 35,
+    "word_lines": 62
+   },
+   "get_db_prep_value": {
+    "naive_call_grep_lines": 12,
+    "word_lines": 33
+   },
+   "from_db_value": {
+    "naive_call_grep_lines": 1,
+    "word_lines": 10
+   }
+  }
+ },
+ "sites_found": 158,
+ "verified_sites": 157,
+ "hidden_from_grep": 54,
+ "site_kinds": {
+  "call": 57,
+  "bound_alias": 4,
+  "override": 57,
+  "super_call": 21,
+  "doc": 8,
+  "string_dispatch": 4,
+  "attribute_assignment": 2,
+  "definition": 4
+ },
+ "applied": 157,
+ "failed": [],
+ "rejected": [
+  {
+   "file": "django/core/serializers/base.py",
+   "line": 386,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value",
+   "reason": "old_text not on cited line"
+  }
+ ],
+ "files_changed": 23,
+ "cost": {
+  "prompt_tokens": 1616635,
+  "completion_tokens": 54107,
+  "input_price_per_1m_usd": 0.1,
+  "output_price_per_1m_usd": 0.5,
+  "estimated_cost_usd": 0.1887
+ },
+ "savant_elapsed_s": 629.1,
+ "tests": null,
+ "caveats": [
+  "Corpus is the django/ package (879 files) of the Django 5.1.4 sdist; test suite updated separately as oracle, not counted.",
+  "Fork/PR publication pending author approval; branch prepared locally in fork-ready tree.",
+  "First Savant attempt returned empty and second truncated at 23K chars; compact-output pass reported here. Both single whole-repo requests."
+ ],
+ "sites": [
+  {
+   "file": "django/contrib/admin/options.py",
+   "line": 895,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/admin/options.py",
+   "line": 1980,
+   "kind": "bound_alias",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/auth/__init__.py",
+   "line": 62,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/contenttypes/fields.py",
+   "line": 222,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/contenttypes/fields.py",
+   "line": 254,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/contenttypes/fields.py",
+   "line": 665,
+   "kind": "bound_alias",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 160,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, *args, **kwargs)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False, **kwargs)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 164,
+   "kind": "super_call",
+   "old_text": "super().get_db_prep_value(value, connection, *args, **kwargs)",
+   "new_text": "super().prepare_db_value(value, connection=connection, prepared=prepared, **kwargs)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 191,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 192,
+   "kind": "super_call",
+   "old_text": "super().get_prep_value(value)",
+   "new_text": "super().prepare_value(value)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 413,
+   "kind": "override",
+   "old_text": "from_db_value(self, value, expression, connection)",
+   "new_text": "convert_db_value(self, value, *, expression, connection)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/sql/conversion.py",
+   "line": 19,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/gis/db/models/sql/conversion.py",
+   "line": 24,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/sql/conversion.py",
+   "line": 30,
+   "kind": "override",
+   "old_text": "from_db_value(self, value, expression, connection)",
+   "new_text": "convert_db_value(self, value, *, expression, connection)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/sql/conversion.py",
+   "line": 52,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/gis/db/models/sql/conversion.py",
+   "line": 55,
+   "kind": "super_call",
+   "old_text": "super().get_prep_value(value)",
+   "new_text": "super().prepare_value(value)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/sql/conversion.py",
+   "line": 57,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/contrib/gis/db/models/sql/conversion.py",
+   "line": 67,
+   "kind": "override",
+   "old_text": "from_db_value(self, value, expression, connection)",
+   "new_text": "convert_db_value(self, value, *, expression, connection)"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 35,
+   "kind": "doc",
+   "old_text": "from_db_value",
+   "new_text": "convert_db_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 37,
+   "kind": "string_dispatch",
+   "old_text": "from_db_value",
+   "new_text": "convert_db_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 38,
+   "kind": "attribute_assignment",
+   "old_text": "self.from_db_value = self._from_db_value",
+   "new_text": "self.convert_db_value = self._convert_db_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 126,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 129,
+   "kind": "call",
+   "old_text": "get_db_prep_value(i, connection, prepared=False)",
+   "new_text": "prepare_db_value(i, connection=connection, prepared=False)"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 146,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 150,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 153,
+   "kind": "definition",
+   "old_text": "_from_db_value(self, value, expression, connection)",
+   "new_text": "_convert_db_value(self, value, *, expression, connection)"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 157,
+   "kind": "call",
+   "old_text": "from_db_value(item, expression, connection)",
+   "new_text": "convert_db_value(item, expression=expression, connection=connection)"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 253,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/hstore.py",
+   "line": 40,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/hstore.py",
+   "line": 56,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/hstore.py",
+   "line": 57,
+   "kind": "super_call",
+   "old_text": "super().get_prep_value(value)",
+   "new_text": "super().prepare_value(value)"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 89,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 98,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 104,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 151,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 154,
+   "kind": "super_call",
+   "old_text": "super().get_prep_value(value)",
+   "new_text": "super().prepare_value(value)"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 291,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/backends/oracle/base.py",
+   "line": 366,
+   "kind": "doc",
+   "old_text": "get_db_prep_value",
+   "new_text": "prepare_db_value"
+  },
+  {
+   "file": "django/db/models/expressions.py",
+   "line": 1160,
+   "kind": "call",
+   "old_text": "get_db_prep_value",
+   "new_text": "prepare_db_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 753,
+   "kind": "definition",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 827,
+   "kind": "doc",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 830,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 915,
+   "kind": "string_dispatch",
+   "old_text": "from_db_value",
+   "new_text": "convert_db_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 916,
+   "kind": "bound_alias",
+   "old_text": "from_db_value",
+   "new_text": "convert_db_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 988,
+   "kind": "definition",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 994,
+   "kind": "definition",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1001,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1008,
+   "kind": "call",
+   "old_text": "get_db_prep_value",
+   "new_text": "prepare_db_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1114,
+   "kind": "attribute_assignment",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1164,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1180,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1181,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1184,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1286,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1291,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1292,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1293,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1473,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1529,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1530,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1531,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1533,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1536,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1590,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1654,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1655,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1656,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1674,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1677,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1804,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1830,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1833,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1834,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1835,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1868,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1887,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1992,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1993,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2022,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2023,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2036,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2118,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2119,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2129,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2130,
+   "kind": "super_call",
+   "old_text": "get_db_prep_value(value, connection, prepared)",
+   "new_text": "prepare_db_value(value, connection=connection, prepared=prepared)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2136,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2202,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2203,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2265,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2277,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2279,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2282,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2283,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2484,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2489,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2490,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2491,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2576,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2612,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2613,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2614,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2616,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2619,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2707,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2708,
+   "kind": "super_call",
+   "old_text": "get_db_prep_value(value, connection, prepared)",
+   "new_text": "prepare_db_value(value, connection=connection, prepared=prepared)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2717,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2743,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2744,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2745,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2747,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2751,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2757,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2813,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2815,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/files.py",
+   "line": 317,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/files.py",
+   "line": 318,
+   "kind": "super_call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/json.py",
+   "line": 84,
+   "kind": "override",
+   "old_text": "from_db_value(self, value, expression, connection)",
+   "new_text": "convert_db_value(self, value, *, expression, connection)"
+  },
+  {
+   "file": "django/db/models/fields/json.py",
+   "line": 99,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/json.py",
+   "line": 101,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/json.py",
+   "line": 113,
+   "kind": "call",
+   "old_text": "get_db_prep_value(value, connection)",
+   "new_text": "prepare_db_value(value, connection=connection)"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1067,
+   "kind": "override",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1068,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1144,
+   "kind": "override",
+   "old_text": "get_db_prep_value(self, value, connection, prepared=False)",
+   "new_text": "prepare_db_value(self, value, *, connection, prepared=False)"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1145,
+   "kind": "call",
+   "old_text": "get_db_prep_value(value, connection, prepared)",
+   "new_text": "prepare_db_value(value, connection=connection, prepared=prepared)"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1147,
+   "kind": "override",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1148,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/related_descriptors.py",
+   "line": 1195,
+   "kind": "call",
+   "old_text": "f.get_db_prep_value(",
+   "new_text": "f.prepare_db_value("
+  },
+  {
+   "file": "django/db/models/fields/related_descriptors.py",
+   "line": 1197,
+   "kind": "call",
+   "old_text": "connection,",
+   "new_text": "connection=connection,"
+  },
+  {
+   "file": "django/db/models/fields/related_descriptors.py",
+   "line": 1202,
+   "kind": "call",
+   "old_text": "get_db_prep_value(getattr(inst, f.attname), connection)",
+   "new_text": "prepare_db_value(getattr(inst, f.attname), connection=connection)"
+  },
+  {
+   "file": "django/db/models/fields/related_descriptors.py",
+   "line": 1344,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/related_descriptors.py",
+   "line": 1447,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/related_lookups.py",
+   "line": 71,
+   "kind": "doc",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/related_lookups.py",
+   "line": 82,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/related_lookups.py",
+   "line": 148,
+   "kind": "doc",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/fields/related_lookups.py",
+   "line": 156,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/lookups.py",
+   "line": 257,
+   "kind": "doc",
+   "old_text": "get_db_prep_value",
+   "new_text": "prepare_db_value"
+  },
+  {
+   "file": "django/db/models/lookups.py",
+   "line": 267,
+   "kind": "string_dispatch",
+   "old_text": "get_db_prep_value",
+   "new_text": "prepare_db_value"
+  },
+  {
+   "file": "django/db/models/lookups.py",
+   "line": 269,
+   "kind": "bound_alias",
+   "old_text": "get_db_prep_value",
+   "new_text": "prepare_db_value"
+  },
+  {
+   "file": "django/db/models/lookups.py",
+   "line": 279,
+   "kind": "call",
+   "old_text": "get_db_prep_value(v, connection, prepared=True)",
+   "new_text": "prepare_db_value(v, connection=connection, prepared=True)"
+  },
+  {
+   "file": "django/db/models/lookups.py",
+   "line": 288,
+   "kind": "doc",
+   "old_text": "get_db_prep_value",
+   "new_text": "prepare_db_value"
+  },
+  {
+   "file": "django/db/models/lookups.py",
+   "line": 303,
+   "kind": "string_dispatch",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/lookups.py",
+   "line": 304,
+   "kind": "call",
+   "old_text": "get_prep_value",
+   "new_text": "prepare_value"
+  },
+  {
+   "file": "django/db/models/sql/compiler.py",
+   "line": 1512,
+   "kind": "call",
+   "old_text": "converter(value, expression, connection)",
+   "new_text": "converter(value, expression=expression, connection=connection)"
+  },
+  {
+   "file": "django/core/cache/backends/db.py",
+   "line": 90,
+   "kind": "call",
+   "old_text": "converter(expires, expression, connection)",
+   "new_text": "converter(expires, expression=expression, connection=connection)"
+  },
+  {
+   "file": "django/core/serializers/base.py",
+   "line": 320,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/base.py",
+   "line": 340,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/base.py",
+   "line": 345,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/python.py",
+   "line": 123,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/python.py",
+   "line": 178,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/xml_serializer.py",
+   "line": 225,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/xml_serializer.py",
+   "line": 282,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/xml_serializer.py",
+   "line": 326,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/xml_serializer.py",
+   "line": 330,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/xml_serializer.py",
+   "line": 354,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/core/serializers/xml_serializer.py",
+   "line": 360,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/forms/models.py",
+   "line": 708,
+   "kind": "doc",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  },
+  {
+   "file": "django/forms/models.py",
+   "line": 712,
+   "kind": "call",
+   "old_text": "to_python",
+   "new_text": "parse_value"
+  }
+ ],
+ "pr_title": "RepoProof: to_python \u2192 parse_value, get_prep_value \u2192 prepare_value, get_db_prep_value \u2192 prepare_db_value, from_db_value \u2192 convert_db_value (157 verified sites, call-grep found 103, word-grep over-matches 217)",
+ "pr_body": "## RepoProof migration: `to_python` \u2192 `parse_value`, `get_prep_value` \u2192 `prepare_value`, `get_db_prep_value` \u2192 `prepare_db_value`, `from_db_value` \u2192 `convert_db_value`\n\nWhole-repo migration with a completeness proof. Savant held the entire\nrepo in one request; every edit below was verified against its cited line\nbefore applying; the test suite is the oracle.\n\n| | |\n|---|---|\n| Naive grep `\\.to_python, get_prep_value, get_db_prep_value, from_db_value\\(` | **103 lines** |\n| Verified sites found | **157** |\n| Hidden from call-site grep | **54** |\n| Applied / failed | 157 / 0 |\n| Rejected (unverified citation) | 1 |\n| Files changed | 23 |\n| Prompt tokens (one Savant pass) | 1,616,635 |\n| Estimated inference cost | $0.19 (BYOK, $0.10/1M input) |\n| Tests | not run |\n\n### Sites by kind\n| kind | count |\n|---|---|\n| call | 57 |\n| override | 57 |\n| super_call | 21 |\n| doc | 8 |\n| bound_alias | 4 |\n| string_dispatch | 4 |\n| definition | 4 |\n| attribute_assignment | 2 |\n\n### Caveats\n- Corpus is the django/ package (879 files) of the Django 5.1.4 sdist; test suite updated separately as oracle, not counted.\n- Fork/PR publication pending author approval; branch prepared locally in fork-ready tree.\n- First Savant attempt returned empty and second truncated at 23K chars; compact-output pass reported here. Both single whole-repo requests.\n\nGenerated by [RepoProof](https://github.com/nkaravadi/repoproof) \u2014\nwhole-repo migrations with a completeness proof. Built with SubQ Savant.\n",
+ "repair": {
+  "missed_or_rejected_sites_repaired": 3,
+  "doc_refs_repaired": 2,
+  "detail": "serializers/base.py parse_value call (citation line off by one, rejected), lookups.py prepare_value hasattr+call and prepare_db_value getattr string dispatch; found by grep audit + oracle, fixed in separate disclosed commit b2caa2d",
+  "total_in_scope_sites": 163,
+  "savant_verified_applied": 157
+ },
+ "oracle": {
+  "baseline_subset": "1662 tests OK (model_fields from_db_value lookup forms_tests urlpatterns, pre-migration)",
+  "post_migration": "2082 tests OK (model_fields from_db_value lookup forms_tests urlpatterns serializers custom_pk schema) + 1193 OK (queries basic many_to_one expressions aggregation annotations update or_lookups model_inheritance one_to_one null_queries ordering) = 3275 tests",
+  "test_harness": "17 test files updated in separate disclosed commit 04f58e9, not counted in completeness claim; forms/URL-converter to_python in tests deliberately unchanged"
+ },
+ "ablation": {
+  "call_grep_lines": 103,
+  "word_grep_lines": 217,
+  "word_grep_false_positives": 58,
+  "note": "58 old-name lines remain after migration, all out-of-scope forms/URL-converter to_python; a word-grep rename would break those APIs. Call-grep (103) misses 61 definitions/overrides/string-dispatch/doc sites."
+ },
+ "fork": {
+  "upstream": "django/django",
+  "fork": "nkaravadi/django (to create, needs approval+token)",
+  "branch": "repoproof/field-conversion-contract",
+  "base": "main (Django 5.1.4 sdist baseline 2e60745)",
+  "commits": [
+   "b6002c1 migration 157 verified sites",
+   "b2caa2d repair 3+2 disclosed",
+   "04f58e9 test oracle disclosed"
+  ],
+  "pr_target": "fork's own main, never django/django",
+  "plan": "proof2/FORK_PLAN.md"
+ }
+}
