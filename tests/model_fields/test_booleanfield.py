@@ -8,17 +8,17 @@ from .models import BooleanModel, FksToBooleans, NullBooleanModel
 
 class BooleanFieldTests(TestCase):
     def _test_get_prep_value(self, f):
-        self.assertIs(f.get_prep_value(True), True)
-        self.assertIs(f.get_prep_value("1"), True)
-        self.assertIs(f.get_prep_value(1), True)
-        self.assertIs(f.get_prep_value(False), False)
-        self.assertIs(f.get_prep_value("0"), False)
-        self.assertIs(f.get_prep_value(0), False)
-        self.assertIsNone(f.get_prep_value(None))
+        self.assertIs(f.prepare_value(True), True)
+        self.assertIs(f.prepare_value("1"), True)
+        self.assertIs(f.prepare_value(1), True)
+        self.assertIs(f.prepare_value(False), False)
+        self.assertIs(f.prepare_value("0"), False)
+        self.assertIs(f.prepare_value(0), False)
+        self.assertIsNone(f.prepare_value(None))
 
     def _test_to_python(self, f):
-        self.assertIs(f.to_python(1), True)
-        self.assertIs(f.to_python(0), False)
+        self.assertIs(f.parse_value(1), True)
+        self.assertIs(f.parse_value(0), False)
 
     def test_booleanfield_get_prep_value(self):
         self._test_get_prep_value(models.BooleanField())

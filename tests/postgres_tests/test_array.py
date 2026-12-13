@@ -125,7 +125,7 @@ class TestSaveLoad(PostgreSQLTestCase):
         self.assertSequenceEqual(instance.field, loaded.field)
 
     def test_integers_passed_as_strings(self):
-        # This checks that get_prep_value is deferred properly
+        # This checks that prepare_value is deferred properly
         instance = IntegerArrayModel(field=["1"])
         instance.save()
         loaded = IntegerArrayModel.objects.get()

@@ -12,14 +12,14 @@ from .models import BigD, Foo
 class DecimalFieldTests(TestCase):
     def test_to_python(self):
         f = models.DecimalField(max_digits=4, decimal_places=2)
-        self.assertEqual(f.to_python(3), Decimal("3"))
-        self.assertEqual(f.to_python("3.14"), Decimal("3.14"))
-        # to_python() converts floats and honors max_digits.
-        self.assertEqual(f.to_python(3.1415926535897), Decimal("3.142"))
-        self.assertEqual(f.to_python(2.4), Decimal("2.400"))
+        self.assertEqual(f.parse_value(3), Decimal("3"))
+        self.assertEqual(f.parse_value("3.14"), Decimal("3.14"))
+        # parse_value() converts floats and honors max_digits.
+        self.assertEqual(f.parse_value(3.1415926535897), Decimal("3.142"))
+        self.assertEqual(f.parse_value(2.4), Decimal("2.400"))
         # Uses default rounding of ROUND_HALF_EVEN.
-        self.assertEqual(f.to_python(2.0625), Decimal("2.062"))
-        self.assertEqual(f.to_python(2.1875), Decimal("2.188"))
+        self.assertEqual(f.parse_value(2.0625), Decimal("2.062"))
+        self.assertEqual(f.parse_value(2.1875), Decimal("2.188"))
 
     def test_invalid_value(self):
         field = models.DecimalField(max_digits=4, decimal_places=2)
@@ -45,8 +45,8 @@ class DecimalFieldTests(TestCase):
 
     def test_get_prep_value(self):
         f = models.DecimalField(max_digits=5, decimal_places=1)
-        self.assertIsNone(f.get_prep_value(None))
-        self.assertEqual(f.get_prep_value("2.4"), Decimal("2.4"))
+        self.assertIsNone(f.prepare_value(None))
+        self.assertEqual(f.prepare_value("2.4"), Decimal("2.4"))
 
     def test_filter_with_strings(self):
         """

@@ -751,7 +751,7 @@ class SchemaTests(TransactionTestCase):
             def get_default(self):
                 return self.default
 
-            def get_prep_value(self, value):
+            def prepare_value(self, value):
                 if value is None:
                     return 0
                 return len(value)

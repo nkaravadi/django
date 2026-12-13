@@ -105,7 +105,7 @@ class TestMethods(SimpleTestCase):
 
     def test_get_prep_value(self):
         class JSONFieldGetPrepValue(models.JSONField):
-            def get_prep_value(self, value):
+            def prepare_value(self, value):
                 if value is True:
                     return {"value": True}
                 return value
@@ -118,13 +118,13 @@ class TestMethods(SimpleTestCase):
             connection.ops, "adapt_json_value", noop_adapt_json_value
         ):
             self.assertEqual(
-                field.get_db_prep_value(True, connection, prepared=False),
+                field.prepare_db_value(True, connection=connection, prepared=False),
                 {"value": True},
             )
             self.assertIs(
-                field.get_db_prep_value(True, connection, prepared=True), True
+                field.prepare_db_value(True, connection=connection, prepared=True), True
             )
-            self.assertEqual(field.get_db_prep_value(1, connection, prepared=False), 1)
+            self.assertEqual(field.prepare_db_value(1, connection=connection, prepared=False), 1)
 
 
 class TestValidation(SimpleTestCase):
