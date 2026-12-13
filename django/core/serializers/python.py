@@ -120,7 +120,7 @@ def Deserializer(
         data = {}
         if "pk" in d:
             try:
-                data[Model._meta.pk.attname] = Model._meta.pk.to_python(d.get("pk"))
+                data[Model._meta.pk.attname] = Model._meta.pk.parse_value(d.get("pk"))
             except Exception as e:
                 raise base.DeserializationError.WithData(
                     e, d["model"], d.get("pk"), None
@@ -175,7 +175,7 @@ def Deserializer(
             # Handle all other fields
             else:
                 try:
-                    data[field.name] = field.to_python(field_value)
+                    data[field.name] = field.parse_value(field_value)
                 except Exception as e:
                     raise base.DeserializationError.WithData(
                         e, d["model"], d.get("pk"), field_value

@@ -219,7 +219,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
                     id=ct_id, using=obj._state.db
                 ).model_class()
                 return (
-                    model._meta.pk.get_prep_value(getattr(obj, self.fk_field)),
+                    model._meta.pk.prepare_value(getattr(obj, self.fk_field)),
                     model,
                 )
 
@@ -251,7 +251,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
             ct_match = (
                 ct_id == self.get_content_type(obj=rel_obj, using=instance._state.db).id
             )
-            pk_match = ct_match and rel_obj._meta.pk.to_python(pk_val) == rel_obj.pk
+            pk_match = ct_match and rel_obj._meta.pk.parse_value(pk_val) == rel_obj.pk
             if pk_match:
                 return rel_obj
             else:
@@ -662,7 +662,7 @@ def create_generic_related_manager(superclass, rel):
             query = models.Q.create(content_type_queries, connector=models.Q.OR)
             # We (possibly) need to convert object IDs to the type of the
             # instances' PK in order to match up instances:
-            object_id_converter = instances[0]._meta.pk.to_python
+            object_id_converter = instances[0]._meta.pk.parse_value
             content_type_id_field_name = "%s_id" % self.content_type_field_name
             return (
                 queryset.filter(query),

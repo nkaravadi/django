@@ -32,14 +32,14 @@ class MyWrapperField(models.CharField):
             setattr(instance, self.attname, value)
         return value
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if not value:
             return
         if not isinstance(value, MyWrapper):
             value = MyWrapper(value)
         return value
 
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         if not value:
             return
         return MyWrapper(value)
@@ -51,7 +51,7 @@ class MyWrapperField(models.CharField):
             return str(value)
         return value
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if not value:
             return
         if isinstance(value, MyWrapper):
@@ -60,12 +60,12 @@ class MyWrapperField(models.CharField):
 
 
 class MyAutoField(models.BigAutoField):
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         if value is None:
             return None
         return MyWrapper(value)
 
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         if value is None:
             return None
         return int(value)

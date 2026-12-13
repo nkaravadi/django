@@ -16,18 +16,18 @@ class AreaField(models.FloatField):
         super().__init__()
         self.geo_field = geo_field
 
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         if not isinstance(value, Area):
             raise ValueError("AreaField only accepts Area measurement objects.")
         return value
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if value is None:
             return
         area_att = connection.ops.get_area_att_for_field(self.geo_field)
         return getattr(value, area_att) if area_att else value
 
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         if value is None:
             return
         # If the database returns a Decimal, convert it to a float as expected
@@ -49,12 +49,12 @@ class DistanceField(models.FloatField):
         super().__init__()
         self.geo_field = geo_field
 
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         if isinstance(value, Distance):
             return value
-        return super().get_prep_value(value)
+        return super().prepare_value(value)
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if not isinstance(value, Distance):
             return value
         distance_att = connection.ops.get_distance_att_for_field(self.geo_field)
@@ -64,7 +64,7 @@ class DistanceField(models.FloatField):
             )
         return getattr(value, distance_att)
 
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         if value is None:
             return
         distance_att = connection.ops.get_distance_att_for_field(self.geo_field)

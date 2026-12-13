@@ -86,7 +86,7 @@ class RangeField(models.Field):
     def get_placeholder(self, value, compiler, connection):
         return "%s::{}".format(self.db_type(connection))
 
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         if value is None:
             return None
         elif isinstance(value, Range):
@@ -95,13 +95,13 @@ class RangeField(models.Field):
             return self.range_type(value[0], value[1])
         return value
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if isinstance(value, str):
             # Assume we're deserializing
             vals = json.loads(value)
             for end in ("lower", "upper"):
                 if end in vals:
-                    vals[end] = self.base_field.to_python(vals[end])
+                    vals[end] = self.base_field.parse_value(vals[end])
             value = self.range_type(**vals)
         elif isinstance(value, (list, tuple)):
             value = self.range_type(value[0], value[1])
@@ -148,10 +148,10 @@ class ContinuousRangeField(RangeField):
         self.default_bounds = default_bounds
         super().__init__(*args, **kwargs)
 
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         if isinstance(value, (list, tuple)):
             return self.range_type(value[0], value[1], self.default_bounds)
-        return super().get_prep_value(value)
+        return super().prepare_value(value)
 
     def formfield(self, **kwargs):
         kwargs.setdefault("default_bounds", self.default_bounds)
@@ -288,7 +288,7 @@ class RangeContainedBy(PostgresOperatorLookup):
         return lhs, lhs_params
 
     def get_prep_lookup(self):
-        return RangeField().get_prep_value(self.rhs)
+        return RangeField().prepare_value(self.rhs)
 
 
 models.DateField.register_lookup(RangeContainedBy)

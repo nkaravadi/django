@@ -22,19 +22,19 @@ class Tag:
 
 
 class TagField(models.SmallIntegerField):
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         if value is None:
             return value
         return Tag(int(value))
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if isinstance(value, Tag):
             return value
         if value is None:
             return value
         return Tag(int(value))
 
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         return value.tag_id
 
 

@@ -222,7 +222,7 @@ class Deserializer(base.Deserializer):
         # Start building a data dictionary from the object.
         data = {}
         if node.hasAttribute("pk"):
-            data[Model._meta.pk.attname] = Model._meta.pk.to_python(
+            data[Model._meta.pk.attname] = Model._meta.pk.parse_value(
                 node.getAttribute("pk")
             )
 
@@ -279,8 +279,8 @@ class Deserializer(base.Deserializer):
                 if field_node.getElementsByTagName("None"):
                     value = None
                 else:
-                    value = field.to_python(getInnerText(field_node).strip())
-                    # Load value since JSONField.to_python() outputs strings.
+                    value = field.parse_value(getInnerText(field_node).strip())
+                    # Load value since JSONField.parse_value() outputs strings.
                     if field.get_internal_type() == "JSONField":
                         value = json.loads(value, cls=field.decoder)
                 data[field.name] = value
@@ -323,11 +323,11 @@ class Deserializer(base.Deserializer):
                     field_value = getInnerText(node).strip()
                     obj_pk = model._meta.get_field(
                         field.remote_field.field_name
-                    ).to_python(field_value)
+                    ).parse_value(field_value)
                 return obj_pk
             else:
                 field_value = getInnerText(node).strip()
-                return model._meta.get_field(field.remote_field.field_name).to_python(
+                return model._meta.get_field(field.remote_field.field_name).parse_value(
                     field_value
                 )
 
@@ -351,13 +351,13 @@ class Deserializer(base.Deserializer):
                     )
                 else:
                     # Otherwise, treat like a normal PK value.
-                    obj_pk = model._meta.pk.to_python(n.getAttribute("pk"))
+                    obj_pk = model._meta.pk.parse_value(n.getAttribute("pk"))
                 return obj_pk
 
         else:
 
             def m2m_convert(n):
-                return model._meta.pk.to_python(n.getAttribute("pk"))
+                return model._meta.pk.parse_value(n.getAttribute("pk"))
 
         values = []
         try:

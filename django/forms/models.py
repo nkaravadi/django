@@ -705,11 +705,11 @@ class BaseModelFormSet(BaseFormSet, AltersData):
     def _get_to_python(self, field):
         """
         If the field is a related field, fetch the concrete field's (that
-        is, the ultimate pointed-to field's) to_python.
+        is, the ultimate pointed-to field's) parse_value.
         """
         while field.remote_field is not None:
             field = field.remote_field.get_related_field()
-        return field.to_python
+        return field.parse_value
 
     def _construct_form(self, i, **kwargs):
         pk_required = i < self.initial_form_count()

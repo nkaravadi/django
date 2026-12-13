@@ -47,7 +47,7 @@ class Tag(models.Model):
 
 
 class NulledTextField(models.TextField):
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         return None if value == "" else value
 
 

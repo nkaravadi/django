@@ -132,12 +132,12 @@ class TeamField(models.CharField):
     def get_db_prep_save(self, value, connection):
         return str(value.title)
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if isinstance(value, Team):
             return value
         return Team(value)
 
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         return Team(value)
 
     def value_to_string(self, obj):

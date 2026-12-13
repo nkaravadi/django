@@ -10,22 +10,22 @@ from .models import DateTimeModel
 
 class DateTimeFieldTests(TestCase):
     def test_datetimefield_to_python_microseconds(self):
-        """DateTimeField.to_python() supports microseconds."""
+        """DateTimeField.parse_value() supports microseconds."""
         f = models.DateTimeField()
         self.assertEqual(
-            f.to_python("2001-01-02 03:04:05.000006"),
+            f.parse_value("2001-01-02 03:04:05.000006"),
             datetime.datetime(2001, 1, 2, 3, 4, 5, 6),
         )
         self.assertEqual(
-            f.to_python("2001-01-02 03:04:05.999999"),
+            f.parse_value("2001-01-02 03:04:05.999999"),
             datetime.datetime(2001, 1, 2, 3, 4, 5, 999999),
         )
 
     def test_timefield_to_python_microseconds(self):
-        """TimeField.to_python() supports microseconds."""
+        """TimeField.parse_value() supports microseconds."""
         f = models.TimeField()
-        self.assertEqual(f.to_python("01:02:03.000004"), datetime.time(1, 2, 3, 4))
-        self.assertEqual(f.to_python("01:02:03.999999"), datetime.time(1, 2, 3, 999999))
+        self.assertEqual(f.parse_value("01:02:03.000004"), datetime.time(1, 2, 3, 4))
+        self.assertEqual(f.parse_value("01:02:03.999999"), datetime.time(1, 2, 3, 999999))
 
     def test_datetimes_save_completely(self):
         dat = datetime.date(2014, 3, 12)

@@ -363,7 +363,7 @@ class OracleParam:
 
     def __init__(self, param, cursor, strings_only=False):
         # With raw SQL queries, datetimes can reach this function
-        # without being converted by DateTimeField.get_db_prep_value.
+        # without being converted by DateTimeField.prepare_db_value.
         if settings.USE_TZ and (
             isinstance(param, datetime.datetime)
             and not isinstance(param, Oracle_datetime)

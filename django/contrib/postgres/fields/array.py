@@ -32,10 +32,10 @@ class ArrayField(CheckFieldDefaultMixin, Field):
                 *self.default_validators,
                 ArrayMaxLengthValidator(self.size),
             ]
-        # For performance, only add a from_db_value() method if the base field
+        # For performance, only add a convert_db_value() method if the base field
         # implements it.
-        if hasattr(self.base_field, "from_db_value"):
-            self.from_db_value = self._from_db_value
+        if hasattr(self.base_field, "convert_db_value"):
+            self.convert_db_value = self._convert_db_value
         super().__init__(**kwargs)
 
     @property
@@ -123,10 +123,10 @@ class ArrayField(CheckFieldDefaultMixin, Field):
     def get_placeholder(self, value, compiler, connection):
         return "%s::{}".format(self.db_type(connection))
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if isinstance(value, (list, tuple)):
             return [
-                self.base_field.get_db_prep_value(i, connection, prepared=False)
+                self.base_field.prepare_db_value(i, connection=connection, prepared=False)
                 for i in value
             ]
         return value
@@ -143,18 +143,18 @@ class ArrayField(CheckFieldDefaultMixin, Field):
         )
         return name, path, args, kwargs
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if isinstance(value, str):
             # Assume we're deserializing
             vals = json.loads(value)
-            value = [self.base_field.to_python(val) for val in vals]
+            value = [self.base_field.parse_value(val) for val in vals]
         return value
 
-    def _from_db_value(self, value, expression, connection):
+    def _convert_db_value(self, value, *, expression, connection):
         if value is None:
             return value
         return [
-            self.base_field.from_db_value(item, expression, connection)
+            self.base_field.convert_db_value(item, expression=expression, connection=connection)
             for item in value
         ]
 
@@ -250,7 +250,7 @@ class ArrayRHSMixin:
             for value in rhs:
                 if not hasattr(value, "resolve_expression"):
                     field = lhs.output_field
-                    value = Value(field.base_field.get_prep_value(value))
+                    value = Value(field.base_field.prepare_value(value))
                 expressions.append(value)
             rhs = Func(
                 *expressions,

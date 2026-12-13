@@ -77,23 +77,23 @@ class TestMethods(SimpleTestCase):
         self.assertEqual(kwargs, {})
 
     def test_to_python(self):
-        self.assertIsNone(models.UUIDField().to_python(None))
+        self.assertIsNone(models.UUIDField().parse_value(None))
 
     def test_to_python_int_values(self):
         self.assertEqual(
-            models.UUIDField().to_python(0),
+            models.UUIDField().parse_value(0),
             uuid.UUID("00000000-0000-0000-0000-000000000000"),
         )
         # Works for integers less than 128 bits.
         self.assertEqual(
-            models.UUIDField().to_python((2**128) - 1),
+            models.UUIDField().parse_value((2**128) - 1),
             uuid.UUID("ffffffff-ffff-ffff-ffff-ffffffffffff"),
         )
 
     def test_to_python_int_too_large(self):
         # Fails for integers larger than 128 bits.
         with self.assertRaises(exceptions.ValidationError):
-            models.UUIDField().to_python(2**128)
+            models.UUIDField().parse_value(2**128)
 
 
 class TestQuerying(TestCase):
@@ -325,7 +325,7 @@ class TestAsPrimaryKey(TestCase):
 
     def test_two_level_foreign_keys(self):
         gc = UUIDGrandchild()
-        # exercises ForeignKey.get_db_prep_value()
+        # exercises ForeignKey.prepare_db_value()
         gc.save()
         self.assertIsInstance(gc.uuidchild_ptr_id, uuid.UUID)
         gc.refresh_from_db()

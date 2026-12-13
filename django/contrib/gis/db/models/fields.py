@@ -157,11 +157,11 @@ class BaseSpatialField(Field):
         else:
             return srid
 
-    def get_db_prep_value(self, value, connection, *args, **kwargs):
+    def prepare_db_value(self, value, *, connection, prepared=False, **kwargs):
         if value is None:
             return None
         return connection.ops.Adapter(
-            super().get_db_prep_value(value, connection, *args, **kwargs),
+            super().prepare_db_value(value, connection=connection, prepared=prepared, **kwargs),
             **(
                 {"geography": True}
                 if self.geography and connection.features.supports_geography
@@ -188,8 +188,8 @@ class BaseSpatialField(Field):
                     "Couldn't create spatial object from lookup value '%s'." % value
                 )
 
-    def get_prep_value(self, value):
-        obj = super().get_prep_value(value)
+    def prepare_value(self, value):
+        obj = super().prepare_value(value)
         if obj is None:
             return None
         # When the input is not a geometry or raster, attempt to construct one
@@ -410,7 +410,7 @@ class RasterField(BaseSpatialField):
         self._check_connection(connection)
         return super().db_type(connection)
 
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         return connection.ops.parse_raster(value)
 
     def contribute_to_class(self, cls, name, **kwargs):

@@ -81,7 +81,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
             kwargs["decoder"] = self.decoder
         return name, path, args, kwargs
 
-    def from_db_value(self, value, expression, connection):
+    def convert_db_value(self, value, *, expression, connection):
         if value is None:
             return value
         # Some backends (SQLite at least) extract non-string values in their
@@ -96,9 +96,9 @@ class JSONField(CheckFieldDefaultMixin, Field):
     def get_internal_type(self):
         return "JSONField"
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if not prepared:
-            value = self.get_prep_value(value)
+            value = self.prepare_value(value)
         if isinstance(value, expressions.Value) and isinstance(
             value.output_field, JSONField
         ):
@@ -110,7 +110,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
     def get_db_prep_save(self, value, connection):
         if value is None:
             return value
-        return self.get_db_prep_value(value, connection)
+        return self.prepare_db_value(value, connection=connection)
 
     def get_transform(self, name):
         transform = super().get_transform(name)

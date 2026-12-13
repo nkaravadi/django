@@ -22,9 +22,9 @@ class TextFieldTests(TestCase):
         self.assertIsInstance(f.formfield().widget, forms.Select)
 
     def test_to_python(self):
-        """TextField.to_python() should return a string."""
+        """TextField.parse_value() should return a string."""
         f = models.TextField()
-        self.assertEqual(f.to_python(1), "1")
+        self.assertEqual(f.parse_value(1), "1")
 
     def test_lookup_integer_in_textfield(self):
         self.assertEqual(Post.objects.filter(body=24).count(), 0)

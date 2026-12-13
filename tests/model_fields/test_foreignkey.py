@@ -110,7 +110,7 @@ class ForeignKeyTests(TestCase):
         class Bar(models.Model):
             fk = models.ForeignKey(Foo, models.CASCADE)
 
-        self.assertEqual(Bar._meta.get_field("fk").to_python("1"), 1)
+        self.assertEqual(Bar._meta.get_field("fk").parse_value("1"), 1)
 
     @isolate_apps("model_fields")
     def test_fk_to_fk_get_col_output_field(self):

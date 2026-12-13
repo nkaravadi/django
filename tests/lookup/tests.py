@@ -1247,7 +1247,7 @@ class LookupTests(TestCase):
 
     def test_custom_field_none_rhs(self):
         """
-        __exact=value is transformed to __isnull=True if Field.get_prep_value()
+        __exact=value is transformed to __isnull=True if Field.prepare_value()
         converts value to None.
         """
         season = Season.objects.create(year=2012, nulled_text_field=None)
