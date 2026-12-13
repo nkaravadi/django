@@ -398,7 +398,7 @@ def _sqlite_lpad(text, length, fill_text):
 def _sqlite_md5(text):
     if text is None:
         return None
-    return md5(text.encode()).hexdigest()
+    return md5(text.encode(), usedforsecurity=False).hexdigest()
 
 
 def _sqlite_mod(x, y):
@@ -444,7 +444,7 @@ def _sqlite_rpad(text, length, fill_text):
 def _sqlite_sha1(text):
     if text is None:
         return None
-    return sha1(text.encode()).hexdigest()
+    return sha1(text.encode(), usedforsecurity=False).hexdigest()
 
 
 def _sqlite_sha224(text):
