@@ -892,7 +892,7 @@ class ModelAdmin(BaseModelAdmin):
             model._meta.pk if from_field is None else model._meta.get_field(from_field)
         )
         try:
-            object_id = field.to_python(object_id)
+            object_id = field.parse_value(object_id)
             return queryset.get(**{field.name: object_id})
         except (model.DoesNotExist, ValidationError, ValueError):
             return None
@@ -1977,7 +1977,7 @@ class ModelAdmin(BaseModelAdmin):
         """
         object_pks = self._get_edited_object_pks(request, prefix)
         queryset = self.get_queryset(request)
-        validate = queryset.model._meta.pk.to_python
+        validate = queryset.model._meta.pk.parse_value
         try:
             for pk in object_pks:
                 validate(pk)

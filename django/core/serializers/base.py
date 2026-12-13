@@ -317,7 +317,7 @@ def build_instance(Model, data, db):
         obj._state.db = db
         natural_key = obj.natural_key()
         try:
-            data[Model._meta.pk.attname] = Model._meta.pk.to_python(
+            data[Model._meta.pk.attname] = Model._meta.pk.parse_value(
                 default_manager.db_manager(db).get_by_natural_key(*natural_key).pk
             )
         except Model.DoesNotExist:
@@ -337,12 +337,12 @@ def deserialize_m2m_values(field, field_value, using, handle_forward_references)
                     .pk
                 )
             else:
-                return model._meta.pk.to_python(value)
+                return model._meta.pk.parse_value(value)
 
     else:
 
         def m2m_convert(v):
-            return model._meta.pk.to_python(v)
+            return model._meta.pk.parse_value(v)
 
     try:
         pks_iter = iter(field_value)

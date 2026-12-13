@@ -1157,7 +1157,7 @@ class Value(SQLiteNumericMixin, Expression):
             if self.for_save:
                 val = output_field.get_db_prep_save(val, connection=connection)
             else:
-                val = output_field.get_db_prep_value(val, connection=connection)
+                val = output_field.prepare_db_value(val, connection=connection)
             if hasattr(output_field, "get_placeholder"):
                 return output_field.get_placeholder(val, compiler, connection), [val]
         if val is None:

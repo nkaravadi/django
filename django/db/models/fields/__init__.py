@@ -750,7 +750,7 @@ class Field(RegisterLookupMixin):
             return self.get_default()
         return None
 
-    def to_python(self, value):
+    def parse_value(self, value):
         """
         Convert the input value into the expected Python data type, raising
         django.core.exceptions.ValidationError if the data can't be converted.
@@ -824,10 +824,10 @@ class Field(RegisterLookupMixin):
     def clean(self, value, model_instance):
         """
         Convert the value's type and run validation. Validation errors
-        from to_python() and validate() are propagated. Return the correct
+        from parse_value() and validate() are propagated. Return the correct
         value if no error is raised.
         """
-        value = self.to_python(value)
+        value = self.parse_value(value)
         self.validate(value, model_instance)
         self.run_validators(value)
         return value
@@ -912,8 +912,8 @@ class Field(RegisterLookupMixin):
         return connection.data_types_suffix.get(self.get_internal_type())
 
     def get_db_converters(self, connection):
-        if hasattr(self, "from_db_value"):
-            return [self.from_db_value]
+        if hasattr(self, "convert_db_value"):
+            return [self.convert_db_value]
         return []
 
     @cached_property
@@ -985,27 +985,27 @@ class Field(RegisterLookupMixin):
         """Return field's value just before saving."""
         return getattr(model_instance, self.attname)
 
-    def get_prep_value(self, value):
+    def prepare_value(self, value):
         """Perform preliminary non-db specific value checks and conversions."""
         if isinstance(value, Promise):
             value = value._proxy____cast()
         return value
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         """
         Return field's value prepared for interacting with the database backend.
 
         Used by the default implementations of get_db_prep_save().
         """
         if not prepared:
-            value = self.get_prep_value(value)
+            value = self.prepare_value(value)
         return value
 
     def get_db_prep_save(self, value, connection):
         """Return field's value prepared for saving into a database."""
         if hasattr(value, "as_sql"):
             return value
-        return self.get_db_prep_value(value, connection=connection, prepared=False)
+        return self.prepare_db_value(value, connection=connection, prepared=False)
 
     def has_default(self):
         """Return a boolean of whether this field has a default value."""
@@ -1111,7 +1111,7 @@ class Field(RegisterLookupMixin):
                 self.has_default() or "initial" in kwargs
             )
             defaults["choices"] = self.get_choices(include_blank=include_blank)
-            defaults["coerce"] = self.to_python
+            defaults["coerce"] = self.parse_value
             if self.null:
                 defaults["empty_value"] = None
             if choices_form_class is not None:
@@ -1161,7 +1161,7 @@ class BooleanField(Field):
     def get_internal_type(self):
         return "BooleanField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if self.null and value in self.empty_values:
             return None
         if value in (True, False):
@@ -1177,11 +1177,11 @@ class BooleanField(Field):
             params={"value": value},
         )
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
         if value is None:
             return None
-        return self.to_python(value)
+        return self.parse_value(value)
 
     def formfield(self, **kwargs):
         if self.choices is not None:
@@ -1283,14 +1283,14 @@ class CharField(Field):
     def get_internal_type(self):
         return "CharField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if isinstance(value, str) or value is None:
             return value
         return str(value)
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
-        return self.to_python(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
+        return self.parse_value(value)
 
     def formfield(self, **kwargs):
         # Passing max_length to forms.CharField means that the value's length
@@ -1470,7 +1470,7 @@ class DateField(DateTimeCheckMixin, Field):
     def get_internal_type(self):
         return "DateField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return value
         if isinstance(value, datetime.datetime):
@@ -1526,14 +1526,14 @@ class DateField(DateTimeCheckMixin, Field):
                 ),
             )
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
-        return self.to_python(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
+        return self.parse_value(value)
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         # Casts dates into the format expected by the backend
         if not prepared:
-            value = self.get_prep_value(value)
+            value = self.prepare_value(value)
         return connection.ops.adapt_datefield_value(value)
 
     def value_to_string(self, obj):
@@ -1587,7 +1587,7 @@ class DateTimeField(DateField):
     def get_internal_type(self):
         return "DateTimeField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return value
         if isinstance(value, datetime.datetime):
@@ -1651,9 +1651,9 @@ class DateTimeField(DateField):
     # contribute_to_class is inherited from DateField, it registers
     # get_next_by_FOO and get_prev_by_FOO
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
-        value = self.to_python(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
+        value = self.parse_value(value)
         if value is not None and settings.USE_TZ and timezone.is_naive(value):
             # For backwards compatibility, interpret naive datetimes in local
             # time. This won't work during DST change, but we can't do much
@@ -1671,10 +1671,10 @@ class DateTimeField(DateField):
             value = timezone.make_aware(value, default_timezone)
         return value
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         # Casts datetimes into the format expected by the backend
         if not prepared:
-            value = self.get_prep_value(value)
+            value = self.prepare_value(value)
         return connection.ops.adapt_datetimefield_value(value)
 
     def value_to_string(self, obj):
@@ -1801,7 +1801,7 @@ class DecimalField(Field):
     def get_internal_type(self):
         return "DecimalField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return value
         try:
@@ -1827,12 +1827,12 @@ class DecimalField(Field):
         if hasattr(value, "as_sql"):
             return value
         return connection.ops.adapt_decimalfield_value(
-            self.to_python(value), self.max_digits, self.decimal_places
+            self.parse_value(value), self.max_digits, self.decimal_places
         )
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
-        return self.to_python(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
+        return self.parse_value(value)
 
     def formfield(self, **kwargs):
         return super().formfield(
@@ -1865,7 +1865,7 @@ class DurationField(Field):
     def get_internal_type(self):
         return "DurationField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return value
         if isinstance(value, datetime.timedelta):
@@ -1884,7 +1884,7 @@ class DurationField(Field):
             params={"value": value},
         )
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if connection.features.has_native_duration_field:
             return value
         if value is None:
@@ -1989,8 +1989,8 @@ class FilePathField(Field):
             del kwargs["max_length"]
         return name, path, args, kwargs
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
         if value is None:
             return None
         return str(value)
@@ -2019,8 +2019,8 @@ class FloatField(Field):
     }
     description = _("Floating point number")
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
         if value is None:
             return None
         try:
@@ -2033,7 +2033,7 @@ class FloatField(Field):
     def get_internal_type(self):
         return "FloatField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return value
         try:
@@ -2115,8 +2115,8 @@ class IntegerField(Field):
             validators_.append(validators.MaxValueValidator(max_value))
         return validators_
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
         if value is None:
             return None
         try:
@@ -2126,14 +2126,14 @@ class IntegerField(Field):
                 "Field '%s' expected a number but got %r." % (self.name, value),
             ) from e
 
-    def get_db_prep_value(self, value, connection, prepared=False):
-        value = super().get_db_prep_value(value, connection, prepared)
+    def prepare_db_value(self, value, *, connection, prepared=False):
+        value = super().prepare_db_value(value, connection=connection, prepared=prepared)
         return connection.ops.adapt_integerfield_value(value, self.get_internal_type())
 
     def get_internal_type(self):
         return "IntegerField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return value
         try:
@@ -2199,8 +2199,8 @@ class IPAddressField(Field):
         del kwargs["max_length"]
         return name, path, args, kwargs
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
         if value is None:
             return None
         return str(value)
@@ -2262,7 +2262,7 @@ class GenericIPAddressField(Field):
     def get_internal_type(self):
         return "GenericIPAddressField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return None
         if not isinstance(value, str):
@@ -2274,13 +2274,13 @@ class GenericIPAddressField(Field):
             )
         return value
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if not prepared:
-            value = self.get_prep_value(value)
+            value = self.prepare_value(value)
         return connection.ops.adapt_ipaddressfield_value(value)
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
         if value is None:
             return None
         if value and ":" in value:
@@ -2481,14 +2481,14 @@ class TextField(Field):
     def get_internal_type(self):
         return "TextField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if isinstance(value, str) or value is None:
             return value
         return str(value)
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
-        return self.to_python(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
+        return self.parse_value(value)
 
     def formfield(self, **kwargs):
         # Passing max_length to forms.CharField means that the value's length
@@ -2573,7 +2573,7 @@ class TimeField(DateTimeCheckMixin, Field):
     def get_internal_type(self):
         return "TimeField"
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is None:
             return None
         if isinstance(value, datetime.time):
@@ -2609,14 +2609,14 @@ class TimeField(DateTimeCheckMixin, Field):
         else:
             return super().pre_save(model_instance, add)
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
-        return self.to_python(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
+        return self.parse_value(value)
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         # Casts times into the format expected by the backend
         if not prepared:
-            value = self.get_prep_value(value)
+            value = self.prepare_value(value)
         return connection.ops.adapt_timefield_value(value)
 
     def value_to_string(self, obj):
@@ -2704,8 +2704,8 @@ class BinaryField(Field):
             return b""
         return default
 
-    def get_db_prep_value(self, value, connection, prepared=False):
-        value = super().get_db_prep_value(value, connection, prepared)
+    def prepare_db_value(self, value, *, connection, prepared=False):
+        value = super().prepare_db_value(value, connection=connection, prepared=prepared)
         if value is not None:
             return connection.Database.Binary(value)
         return value
@@ -2714,7 +2714,7 @@ class BinaryField(Field):
         """Binary data is serialized as base64"""
         return b64encode(self.value_from_object(obj)).decode("ascii")
 
-    def to_python(self, value):
+    def parse_value(self, value):
         # If it's a string, it should be base64-encoded data
         if isinstance(value, str):
             return memoryview(b64decode(value.encode("ascii")))
@@ -2740,21 +2740,21 @@ class UUIDField(Field):
     def get_internal_type(self):
         return "UUIDField"
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
-        return self.to_python(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
+        return self.parse_value(value)
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if value is None:
             return None
         if not isinstance(value, uuid.UUID):
-            value = self.to_python(value)
+            value = self.parse_value(value)
 
         if connection.features.has_native_uuid_field:
             return value
         return value.hex
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if value is not None and not isinstance(value, uuid.UUID):
             input_form = "int" if isinstance(value, int) else "hex"
             try:
@@ -2810,9 +2810,9 @@ class AutoFieldMixin:
     def validate(self, value, model_instance):
         pass
 
-    def get_db_prep_value(self, value, connection, prepared=False):
+    def prepare_db_value(self, value, *, connection, prepared=False):
         if not prepared:
-            value = self.get_prep_value(value)
+            value = self.prepare_value(value)
             value = connection.ops.validate_autopk_value(value)
         return value
 

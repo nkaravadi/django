@@ -1509,7 +1509,7 @@ class SQLCompiler:
             for pos, (convs, expression) in converters:
                 value = row[pos]
                 for converter in convs:
-                    value = converter(value, expression, connection)
+                    value = converter(value, expression=expression, connection=connection)
                 row[pos] = value
             yield row
 

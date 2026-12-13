@@ -254,7 +254,7 @@ class BuiltinLookup(Lookup):
 
 class FieldGetDbPrepValueMixin:
     """
-    Some lookups require Field.get_db_prep_value() to be called on their
+    Some lookups require Field.prepare_db_value() to be called on their
     inputs.
     """
 
@@ -264,9 +264,9 @@ class FieldGetDbPrepValueMixin:
         # For relational fields, use the 'target_field' attribute of the
         # output_field.
         field = getattr(self.lhs.output_field, "target_field", None)
-        get_db_prep_value = (
+        prepare_db_value = (
             getattr(field, "get_db_prep_value", None)
-            or self.lhs.output_field.get_db_prep_value
+            or self.lhs.output_field.prepare_db_value
         )
         if not self.get_db_prep_lookup_value_is_iterable:
             value = [value]
@@ -276,7 +276,7 @@ class FieldGetDbPrepValueMixin:
                 (
                     v
                     if hasattr(v, "as_sql")
-                    else get_db_prep_value(v, connection, prepared=True)
+                    else prepare_db_value(v, connection=connection, prepared=True)
                 )
                 for v in value
             ],
@@ -285,7 +285,7 @@ class FieldGetDbPrepValueMixin:
 
 class FieldGetDbPrepValueIterableMixin(FieldGetDbPrepValueMixin):
     """
-    Some lookups require Field.get_db_prep_value() to be called on each value
+    Some lookups require Field.prepare_db_value() to be called on each value
     in an iterable.
     """
 
@@ -300,8 +300,8 @@ class FieldGetDbPrepValueIterableMixin(FieldGetDbPrepValueMixin):
                 # An expression will be handled by the database but can coexist
                 # alongside real values.
                 pass
-            elif self.prepare_rhs and hasattr(self.lhs.output_field, "get_prep_value"):
-                rhs_value = self.lhs.output_field.get_prep_value(rhs_value)
+            elif self.prepare_rhs and hasattr(self.lhs.output_field, "prepare_value"):
+                rhs_value = self.lhs.output_field.prepare_value(rhs_value)
             prepared_values.append(rhs_value)
         return prepared_values
 

@@ -37,7 +37,7 @@ class HStoreField(CheckFieldDefaultMixin, Field):
                     params={"key": key},
                 )
 
-    def to_python(self, value):
+    def parse_value(self, value):
         if isinstance(value, str):
             value = json.loads(value)
         return value
@@ -53,8 +53,8 @@ class HStoreField(CheckFieldDefaultMixin, Field):
             }
         )
 
-    def get_prep_value(self, value):
-        value = super().get_prep_value(value)
+    def prepare_value(self, value):
+        value = super().prepare_value(value)
 
         if isinstance(value, dict):
             prep_value = {}

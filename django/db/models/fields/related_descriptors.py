@@ -1192,14 +1192,14 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             return (
                 queryset,
                 lambda result: tuple(
-                    f.get_db_prep_value(
+                    f.prepare_db_value(
                         getattr(result, f"_prefetch_related_val_{f.attname}"),
-                        connection,
+                        connection=connection,
                     )
                     for f in fk.local_related_fields
                 ),
                 lambda inst: tuple(
-                    f.get_db_prep_value(getattr(inst, f.attname), connection)
+                    f.prepare_db_value(getattr(inst, f.attname), connection=connection)
                     for f in fk.foreign_related_fields
                 ),
                 False,
@@ -1341,7 +1341,7 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                         fk_val = (
                             self.target_field.get_foreign_related_value(obj)[0]
                             if isinstance(obj, self.model)
-                            else self.target_field.get_prep_value(obj)
+                            else self.target_field.prepare_value(obj)
                         )
                         if fk_val in old_ids:
                             old_ids.remove(fk_val)
@@ -1444,7 +1444,7 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                         % (self.model._meta.object_name, obj)
                     )
                 else:
-                    target_ids.add(target_field.get_prep_value(obj))
+                    target_ids.add(target_field.prepare_value(obj))
             return target_ids
 
         def _get_missing_target_ids(

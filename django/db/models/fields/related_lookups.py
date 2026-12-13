@@ -68,7 +68,7 @@ class RelatedIn(In):
             if self.rhs_is_direct_value():
                 # If we get here, we are dealing with single-column relations.
                 self.rhs = [get_normalized_value(val, self.lhs)[0] for val in self.rhs]
-                # We need to run the related field's get_prep_value(). Consider
+                # We need to run the related field's prepare_value(). Consider
                 # case ForeignKey to IntegerField given value 'abc'. The
                 # ForeignKey itself doesn't have validation for non-integers,
                 # so we must run validation using the target field.
@@ -79,7 +79,7 @@ class RelatedIn(In):
                     target_field = self.lhs.output_field.path_infos[-1].target_fields[
                         -1
                     ]
-                    self.rhs = [target_field.get_prep_value(v) for v in self.rhs]
+                    self.rhs = [target_field.prepare_value(v) for v in self.rhs]
             elif not getattr(self.rhs, "has_select_fields", True) and not getattr(
                 self.lhs.field.target_field, "primary_key", False
             ):
@@ -145,7 +145,7 @@ class RelatedLookupMixin:
         ):
             # If we get here, we are dealing with single-column relations.
             self.rhs = get_normalized_value(self.rhs, self.lhs)[0]
-            # We need to run the related field's get_prep_value(). Consider case
+            # We need to run the related field's prepare_value(). Consider case
             # ForeignKey to IntegerField given value 'abc'. The ForeignKey itself
             # doesn't have validation for non-integers, so we must run validation
             # using the target field.
@@ -153,7 +153,7 @@ class RelatedLookupMixin:
                 # Get the target field. We can safely assume there is only one
                 # as we don't get to the direct value branch otherwise.
                 target_field = self.lhs.output_field.path_infos[-1].target_fields[-1]
-                self.rhs = target_field.get_prep_value(self.rhs)
+                self.rhs = target_field.prepare_value(self.rhs)
 
         return super().get_prep_lookup()
 

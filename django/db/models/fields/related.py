@@ -1064,8 +1064,8 @@ class ForeignKey(ForeignObject):
             kwargs["to_field"] = self.remote_field.field_name
         return name, path, args, kwargs
 
-    def to_python(self, value):
-        return self.target_field.to_python(value)
+    def parse_value(self, value):
+        return self.target_field.parse_value(value)
 
     @property
     def target_field(self):
@@ -1141,11 +1141,11 @@ class ForeignKey(ForeignObject):
         else:
             return self.target_field.get_db_prep_save(value, connection=connection)
 
-    def get_db_prep_value(self, value, connection, prepared=False):
-        return self.target_field.get_db_prep_value(value, connection, prepared)
+    def prepare_db_value(self, value, *, connection, prepared=False):
+        return self.target_field.prepare_db_value(value, connection=connection, prepared=prepared)
 
-    def get_prep_value(self, value):
-        return self.target_field.get_prep_value(value)
+    def prepare_value(self, value):
+        return self.target_field.prepare_value(value)
 
     def contribute_to_related_class(self, cls, related):
         super().contribute_to_related_class(cls, related)
