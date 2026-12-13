@@ -21,7 +21,7 @@
  "sites_rejected": [],
  "excluded_verified": 10,
  "applied": "23 verified sites removed/replaced across 3 files, -42/+1 lines; zero FORMS_URLFIELD_ASSUME_HTTPS references remain in package",
- "tests": "see oracle commit",
+ "tests": "forms URLField + model_forms: 192 tests OK (1 skipped), after disclosed oracle update removing deprecation tests",
  "notes": "Behavior change is the scheduled Django 6.0 one: URLField default scheme http->https. Docs references not in corpus (package-only pass), not edited.",
  "summary": "The FORMS_URLFIELD_ASSUME_HTTPS setting and its message appear only in conf/__init__.py, conf/global_settings.py, and forms/fields.py; the forms URLField branch is the sole consumer. Remove the setting, constant, warning blocks, and now-dead imports, and replace the URLField scheme assignment with `self.assume_scheme = assume_scheme or \"https\"`. Unrelated RemovedInDjango60Warning uses are untouched.",
  "sites": [
