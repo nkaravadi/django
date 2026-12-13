@@ -73,7 +73,7 @@ class RelatedIn(In):
                 # ForeignKey itself doesn't have validation for non-integers,
                 # so we must run validation using the target field.
                 if hasattr(self.lhs.output_field, "path_infos"):
-                    # Run the target field's get_prep_value. We can safely
+                    # Run the target field's prepare_value. We can safely
                     # assume there is only one as we don't get to the direct
                     # value branch otherwise.
                     target_field = self.lhs.output_field.path_infos[-1].target_fields[

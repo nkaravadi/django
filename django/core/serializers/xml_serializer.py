@@ -280,7 +280,7 @@ class Deserializer(base.Deserializer):
                     value = None
                 else:
                     value = field.parse_value(getInnerText(field_node).strip())
-                    # Load value since JSONField.to_python() outputs strings.
+                    # Load value since JSONField.parse_value() outputs strings.
                     if field.get_internal_type() == "JSONField":
                         value = json.loads(value, cls=field.decoder)
                 data[field.name] = value
